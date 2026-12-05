@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Wellness — Health & Fitness",
+  "short_name": "Wellness",
+  "description": "A privacy-first activity and wellness tracker.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f8fafc",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%230d9488'/%3E%3Cpath d='M96 145S32 106 32 63a35 35 0 0 1 64-19 35 35 0 0 1 64 19c0 43-64 82-64 82Z' fill='white'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230d9488'/%3E%3Cpath d='M256 390S85 286 85 171a93 93 0 0 1 171-51 93 93 0 0 1 171 51c0 115-171 219-171 219Z' fill='white'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

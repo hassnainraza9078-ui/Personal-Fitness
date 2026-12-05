@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="A privacy-first wellness and activity tracker with offline tools.">
+  <title>Wellness — Health & Fitness</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230d9488'/%3E%3Cpath d='M50 76S17 56 17 34a18 18 0 0 1 33-10 18 18 0 0 1 33 10C83 56 50 76 50 76Z' fill='white'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Wellness home">
+      <span class="brand-mark">✦</span><span>wellness</span>
+    </a>
+    <div class="top-actions">
+      <span class="privacy-pill"><span class="dot"></span> Private by design</span>
+      <button class="btn btn-primary header-install" id="installTop" type="button" aria-haspopup="dialog" aria-controls="installModal">
+        <span aria-hidden="true">↓</span> Install App
+      </button>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="home">
+      <div>
+        <p class="eyebrow">YOUR DAILY WELLNESS SPACE</p>
+        <h1>Small steps.<br><span>Better everyday.</span></h1>
+        <p class="muted hero-copy">A simple place to understand your movement, hydration, rest and surroundings.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="hero-symbol">✦</div>
+        <span class="art-chip chip-a">MOVE</span><span class="art-chip chip-b">BREATHE</span>
+      </div>
+    </section>
+
+    <section class="install-card" id="installCard" hidden>
+      <div class="install-icon">＋</div>
+      <div class="install-copy"><strong>Take wellness with you</strong><p id="installHelp">Install this app on your device for a convenient home-screen experience.</p></div>
+      <button class="btn btn-primary" id="installBtn">Install App</button>
+      <button class="close-btn" id="dismissInstall" aria-label="Dismiss install card">×</button>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">AT A GLANCE</p><h2>Today's overview</h2></div>
+      <span class="date-label" id="todayLabel"></span>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card featured">
+        <div class="stat-top"><span>Steps</span><span class="stat-icon">↗</span></div>
+        <div class="stat-number" id="stepsValue">0</div>
+        <div class="stat-foot"><span id="stepStatus">Sensor not started</span><span class="mini-track"><i id="stepProgress"></i></span></div>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top"><span>Distance</span><span class="stat-icon">⌁</span></div>
+        <div class="stat-number"><span id="distanceValue">0.00</span><small> km</small></div>
+        <p class="stat-foot">Estimated from steps</p>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top"><span>Active time</span><span class="stat-icon">◷</span></div>
+        <div class="stat-number"><span id="activeValue">0</span><small> min</small></div>
+        <p class="stat-foot">While movement is detected</p>
+      </article>
+      <article class="stat-card">
+        <div class="stat-top"><span>Water logged</span><span class="stat-icon">⌑</span></div>
+        <div class="stat-number"><span id="waterValue">0</span><small> ml</small></div>
+        <p class="stat-foot">Your personal hydration log</p>
+      </article>
+    </section>
+
+    <section class="section-heading">
+      <div><p class="eyebrow">GET STARTED</p><h2>Your activity</h2></div>
+    </section>
+    <section class="panel activity-panel">
+      <div class="panel-head">
+        <div><h3>Step counter</h3><p class="muted">Uses your device's motion sensor when available.</p></div>
+        <span class="live-tag" id="sensorBadge">NOT ACTIVE</span>
+      </div>
+      <div class="sensor-message" id="sensorMessage">For accurate results, carry your phone securely while walking. Sensor support varies by device.</div>
+      <div class="button-row">
+        <button class="btn btn-primary" id="startSteps">Enable step tracking</button>
+        <button class="btn btn-secondary" id="pauseSteps" disabled>Pause</button>
+      </div>
+      <div class="small-note">Keep this page open during a walk. Mobile operating systems may pause sensors when the app is backgrounded or the screen is locked.</div>
+    </section>
+
+    <section class="content-grid">
+      <article class="panel">
+        <div class="panel-head"><div><h3>Hydration log</h3><p class="muted">Log drinks throughout your day.</p></div><span class="panel-emoji">💧</span></div>
+        <div class="water-total"><strong id="waterLarge">0</strong><span>ml logged today</span></div>
+        <div class="button-row">
+          <button class="btn btn-secondary water-add" data-ml="150">+150 ml</button>
+          <button class="btn btn-secondary water-add" data-ml="250">+250 ml</button>
+          <button class="btn btn-secondary water-add" data-ml="350">+350 ml</button>
+        </div>
+        <button class="text-btn" id="undoWater">Undo last entry</button>
+        <p class="small-note">Fluid needs vary with weather, activity and individual health. Drink regularly and follow medical advice if you have a fluid restriction.</p>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head"><div><h3>Local air & UV</h3><p class="muted">Current outdoor conditions</p></div><span class="panel-emoji">☀</span></div>
+        <div class="env-grid">
+          <div class="env-metric"><span>Air quality (US AQI)</span><strong id="aqiValue">—</strong><small id="aqiLabel">Not checked</small></div>
+          <div class="env-metric"><span>PM2.5</span><strong><span id="pmValue">—</span><small> µg/m³</small></strong><small>Fine particles</small></div>
+          <div class="env-metric"><span>UV index</span><strong id="uvValue">—</strong><small id="uvLabel">Not checked</small></div>
+          <div class="env-metric"><span>Temperature</span><strong><span id="tempValue">—</span><small>°C</small></strong><small>Local forecast</small></div>
+        </div>
+        <p class="small-note" id="envAdvice">Allow location access to check local conditions. Advice is general, not medical guidance.</p>
+        <button class="btn btn-secondary full-btn" id="refreshEnv">Check my local conditions</button>
+        <p class="tiny-muted" id="envUpdated">Uses Open-Meteo · no API key</p>
+      </article>
+    </section>
+
+    <section class="section-heading"><div><p class="eyebrow">YOUR PATTERNS</p><h2>Last 7 days</h2></div></section>
+    <section class="panel chart-panel">
+      <div class="chart-legend"><span><i class="legend-dot"></i> Steps</span><span class="muted" id="chartRange">Daily activity</span></div>
+      <canvas id="historyChart" height="210" aria-label="Seven day step history chart"></canvas>
+      <div class="history-summary"><div><strong id="weekSteps">0</strong><span>Total steps</span></div><div><strong id="weekDistance">0.00 km</strong><span>Estimated distance</span></div><div><strong id="weekWater">0 ml</strong><span>Water logged</span></div></div>
+    </section>
+
+    <section class="section-heading"><div><p class="eyebrow">RESET & REFRESH</p><h2>Wellness tools</h2></div></section>
+    <section class="tools-grid">
+      <article class="panel tool-card">
+        <div class="tool-icon lavender">◉</div><h3>Guided breathing</h3>
+        <p class="muted">A gentle paced breathing exercise. Stop if you feel uncomfortable or light-headed.</p>
+        <div class="breath-circle" id="breathCircle"><span id="breathPhase">Ready</span></div>
+        <p class="tool-status" id="breathStatus">4 · 7 · 8 breathing pattern</p>
+        <button class="btn btn-secondary full-btn" id="breathBtn">Start breathing</button>
+      </article>
+      <article class="panel tool-card">
+        <div class="tool-icon mint">◷</div><h3>20-20-20 eye break</h3>
+        <p class="muted">Every 20 minutes, look about 20 feet away for 20 seconds.</p>
+        <div class="timer-display" id="eyeTimer">20:00</div>
+        <p class="tool-status" id="eyeStatus">A reminder timer for screen breaks.</p>
+        <div class="button-row"><button class="btn btn-secondary" id="eyeStart">Start</button><button class="btn btn-quiet" id="eyeReset">Reset</button></div>
+      </article>
+      <article class="panel tool-card">
+        <div class="tool-icon peach">◖</div><h3>Room sound level</h3>
+        <p class="muted">Uses your microphone to show relative sound intensity, not certified decibels.</p>
+        <div class="noise-reading"><strong id="noiseValue">—</strong><span>dBFS estimate</span></div>
+        <div class="noise-meter"><i id="noiseBar"></i></div>
+        <p class="tool-status" id="noiseStatus">Microphone is off.</p>
+        <button class="btn btn-secondary full-btn" id="noiseBtn">Enable microphone meter</button>
+        <p class="tiny-muted">Audio is processed locally and is not recorded or uploaded.</p>
+      </article>
+      <article class="panel tool-card">
+        <div class="tool-icon blue">☾</div><h3>Sleep planner</h3>
+        <p class="muted">Choose a wake-up time to see suggested bedtimes. Teens generally need 8–10 hours of sleep.</p>
+        <label class="field-label" for="wakeTime">Wake-up time</label>
+        <input type="time" id="wakeTime" value="07:00">
+        <div class="sleep-results" id="sleepResults"></div>
+        <p class="tiny-muted">Sleep cycles vary; 90 minutes is not a precise rule for everyone.</p>
+      </article>
+    </section>
+
+    <section class="section-heading"><div><p class="eyebrow">LEARN & EXPORT</p><h2>Understand your wellness</h2></div></section>
+    <section class="content-grid">
+      <article class="panel learn-card"><div class="learn-symbol">♡</div><h3>Why regular movement matters</h3><p>Walking and other enjoyable movement can support heart health, mood, sleep and everyday energy. Start comfortably, take breaks and build habits gradually.</p></article>
+      <article class="panel learn-card"><div class="learn-symbol">✧</div><h3>Small habits add up</h3><p>There is no single perfect step count for everyone. Consistency, enjoyable activity, rest and listening to your body matter more than chasing a number.</p></article>
+    </section>
+
+    <section class="panel reports-panel">
+      <div><p class="eyebrow">SHARE YOUR PROGRESS</p><h2>Wellness report cards</h2><p class="muted">Create a private PNG summary from the activity logged on this device.</p></div>
+      <div class="button-row report-buttons"><button class="btn btn-primary" id="dailyReport">Download Today's Report (PNG)</button><button class="btn btn-secondary" id="weeklyReport">Download Weekly Report (PNG)</button></div>
+      <p class="small-note">Reports contain steps, estimated distance, active minutes and hydration entries. They do not include medical measurements.</p>
+    </section>
+
+    <footer class="footer">
+      <a class="brand" href="#home"><span class="brand-mark">✦</span><span>wellness</span></a>
+      <p>Wellness tools for general information and personal activity awareness.</p>
+      <p class="disclaimer">Fitness disclaimer: This app is not a medical device and does not diagnose, treat or prevent disease. Sensor estimates may be inaccurate. Stop activity if you feel unwell and seek advice from a qualified health professional when needed.</p>
+      <p class="tiny-muted">Your logs stay in this browser. Clearing site data removes them.</p>
+    </footer>
+  </main>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a href="#home" class="active"><span>⌂</span>Home</a>
+    <a href="#historyChart"><span>▥</span>History</a>
+    <a href="#refreshEnv"><span>☀</span>Outdoor</a>
+    <a href="#dailyReport"><span>↧</span>Reports</a>
+  </nav>
+  <div class="modal-backdrop" id="installModal" hidden>
+    <section class="install-modal" role="dialog" aria-modal="true" aria-labelledby="installModalTitle" aria-describedby="installModalMessage">
+      <button class="modal-close" id="closeInstallModal" type="button" aria-label="Close install instructions">×</button>
+      <div class="modal-install-icon" aria-hidden="true">↓</div>
+      <p class="eyebrow">GET THE APP</p>
+      <h2 id="installModalTitle">Install Wellness</h2>
+      <p id="installModalMessage">Add Wellness to your home screen for quick access.</p>
+      <div class="install-instructions" id="installInstructions"></div>
+      <button class="btn btn-primary full-btn" id="installModalAction" type="button" hidden>Install App</button>
+      <button class="btn btn-secondary full-btn" id="installModalDone" type="button">Got it</button>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
